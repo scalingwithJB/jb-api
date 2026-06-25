@@ -101,7 +101,7 @@ function buildReportEmail(r, name, domain) {
 <body style="margin:0;padding:0;background:#EEECF7;font-family:'Helvetica Neue',Arial,sans-serif">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#EEECF7;padding:28px 14px"><tr><td align="center">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="background:#fff;border-radius:16px;overflow:hidden;max-width:600px;width:100%">
-  <tr><td style="background:linear-gradient(120deg,#1B1838,#2D2858);padding:30px 34px">
+  <tr><td style="background:linear-gradient(120deg,#1B1838,#2D2858);padding:24px 34px"><img src="https://raw.githubusercontent.com/scalingwithJB/scalingwithjb.com/main/JB%20Logo_NEW.png" alt="Scaling with JB" width="120" style="display:block;margin-bottom:16px">
     <div style="color:#A99BFF;font-size:12px;font-weight:700;letter-spacing:.12em">SCALING WITH JB</div>
     <div style="color:#fff;font-size:23px;font-weight:800;margin-top:8px">Your AI Visibility Report</div>
     <div style="color:#A9A4CE;font-size:13px;margin-top:4px">Prepared for ${esc(r.brand || domain)}</div>
@@ -140,7 +140,7 @@ function buildReportEmail(r, name, domain) {
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:28px;background:#1B1838;border-radius:14px"><tr><td style="padding:26px 28px;text-align:center">
       <div style="color:#fff;font-size:18px;font-weight:800;margin-bottom:8px">Want help turning this into real growth?</div>
       <div style="color:#C4BFDF;font-size:14px;line-height:1.55;margin-bottom:18px">Book a free 15-minute strategy call and we'll review your audit together — then map out a plan across AI visibility, paid ads, content and tracking.</div>
-      <a href="https://scalingwithjb.com/ai-visibility.html" style="display:inline-block;background:${peri};color:#fff;text-decoration:none;font-size:15px;font-weight:700;padding:14px 28px;border-radius:11px">Book your free 15-min call</a>
+      <a href="https://scalingwithjb.com" style="display:inline-block;background:${peri};color:#fff;text-decoration:none;font-size:15px;font-weight:700;padding:14px 28px;border-radius:11px">Book your free 15-min call</a>
     </td></tr></table>
 
     <p style="color:${slate};font-size:13px;line-height:1.6;margin:24px 0 0">Talk soon,<br><strong style="color:${ink}">Jen</strong><br>Scaling with JB</p>
@@ -194,7 +194,7 @@ const server = http.createServer((req, res) => {
       domain = (p.domain || '').trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*/, '');
       name = (p.name || 'there').trim().slice(0, 60);
       email = (p.email || '').trim();
-      if (!domain || !/^([a-z0-9](-?[a-z0-9])*\.)+[a-z]{2,}$/.test(domain)) throw new Error('bad domain');
+      if (!domain || !/^([a-z0-9](-?[a-z0-9])*\.)+[a-z]{2,}(\.[a-z]{2,})?$/.test(domain)) throw new Error('bad domain');
     } catch (e) {
       res.writeHead(400, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ error: 'Invalid request' })); return;
     }
